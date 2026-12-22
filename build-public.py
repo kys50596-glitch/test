@@ -1,7 +1,7 @@
-"""index.html(관리자 포함 원본)을 GitHub Pages용 docs/index.html로 변환합니다.
+"""src/index.html(관리자 포함 원본)을 손님용 index.html(맨 위 폴더, docs/)로 변환합니다.
 사용법: python3 build-public.py"""
 import re, pathlib
-src = pathlib.Path('index.html').read_text(encoding='utf8')
+src = pathlib.Path('src/index.html').read_text(encoding='utf8')
 title = re.search(r'<title>.*?</title>', src, re.S).group(0)
 font = re.search(r'<link rel="stylesheet"[^>]*>', src).group(0)
 style = re.search(r'<style>.*?</style>', src, re.S).group(0)
@@ -44,3 +44,8 @@ with zipfile.ZipFile('hosting-upload.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(out / 'index.html', 'index.html')
     z.write(out / 'office.jpg', 'office.jpg')
 print('hosting-upload.zip 생성 완료')
+
+# 저장소 맨 위 폴더에도 손님용 페이지를 둠 (저장소를 그대로 보여주는 호스팅용)
+shutil.copy(out / 'index.html', 'index.html')
+pathlib.Path('admin').mkdir(exist_ok=True)
+shutil.copy(admin / 'index.html', 'admin/index.html')
