@@ -84,9 +84,30 @@ footer{background:var(--brand);color:var(--brand-fg);padding-block:32px;font-siz
 footer dl{margin:0;display:grid;grid-template-columns:6em 1fr;gap:6px 14px;max-width:520px}
 footer dt{font-weight:700;opacity:.8}
 footer dd{margin:0;min-width:0}
-.svc .card{border:0;padding:26px 22px;min-height:150px}
-.svc .card h3{font-size:1.25rem;margin-bottom:8px;color:inherit}
-.svc .card p{color:inherit;opacity:.92}
+.svc .card{border:0;padding:26px 22px;min-height:190px}
+.svc .card{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s ease}
+.svc .card:hover{transform:translateY(-3px)}
+.svc .ct{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.3}
+.svc .cd{font-size:.97rem}
+.svc .cm{margin-top:auto;padding-top:6px;font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.svc .card[aria-expanded="true"]{outline:3px solid var(--fg);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.svc .card,.svc .card:hover{transition:none;transform:none}}
+.catp{margin-top:24px;scroll-margin-top:80px}
+.catp .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.catp .hd h3{font-size:1.35rem}
+.catp .none{margin:0;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.catp .own{display:flex;gap:8px;margin-top:8px}
+.fm button{font:inherit;font-weight:700;padding:10px 18px;border-radius:5px;border:1px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+.fm button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.fm button:disabled{opacity:.6;cursor:default}
+.fm form{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:20px}
+.fm label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
+.fm input,.fm select,.fm textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+.fm .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.fm .prev{max-width:200px;max-height:150px;display:block;margin-top:8px;border-radius:4px}
+.fm .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fm .cmsg{font-weight:700;margin:12px 0 0}
+.fm .cmsg:empty{display:none}
 .svc .c1{background:#046a38;color:#f9ebd7}
 .svc .c2{background:#e34222;color:#fff6ea}
 .svc .c3{background:#f9ebd7;color:#1f2a24;box-shadow:inset 0 0 0 2px #046a38}
@@ -170,13 +191,14 @@ footer dd{margin:0;min-width:0}
 <section>
   <div class="wrap">
     <h2>중개 분야</h2>
-    <p class="lead">거래 종류에 맞춰 필요한 확인 사항을 꼼꼼히 챙겨드립니다.</p>
+    <p class="lead">분야를 누르시면 등록된 매물을 보실 수 있습니다.</p>
     <div class="grid svc">
-      <div class="card c1"><h3>아파트 매매</h3><p>실거래 사례와 현재 호가를 비교해 적정 가격대를 안내합니다.</p></div>
-      <div class="card c2"><h3>전세 · 월세</h3><p>등기부 권리관계, 보증금 안전 여부까지 계약 전에 함께 확인합니다.</p></div>
-      <div class="card c3"><h3>상가 · 사무실</h3><p>유동인구와 업종 적합성을 살펴 임대·매매를 도와드립니다.</p></div>
-      <div class="card c4"><h3>토지 · 기타</h3><p>용도지역과 개발 여건을 확인한 뒤 거래 방향을 정리해 드립니다.</p></div>
+      <button type="button" class="card c1" id="cat-apt" data-cat="apt" aria-expanded="false" aria-controls="cat-panel"><span class="ct">아파트 매매</span><span class="cd">실거래 사례와 현재 호가를 비교해 적정 가격대를 안내합니다.</span><span class="cm">매물 보기</span></button>
+      <button type="button" class="card c2" id="cat-lease" data-cat="lease" aria-expanded="false" aria-controls="cat-panel"><span class="ct">전세 · 월세</span><span class="cd">등기부 권리관계, 보증금 안전 여부까지 계약 전에 함께 확인합니다.</span><span class="cm">매물 보기</span></button>
+      <button type="button" class="card c3" id="cat-shop" data-cat="shop" aria-expanded="false" aria-controls="cat-panel"><span class="ct">상가 · 사무실</span><span class="cd">유동인구와 업종 적합성을 살펴 임대·매매를 도와드립니다.</span><span class="cm">매물 보기</span></button>
+      <button type="button" class="card c4" id="cat-land" data-cat="land" aria-expanded="false" aria-controls="cat-panel"><span class="ct">토지 · 기타</span><span class="cd">용도지역과 개발 여건을 확인한 뒤 거래 방향을 정리해 드립니다.</span><span class="cm">매물 보기</span></button>
     </div>
+    <div id="cat-panel" class="catp" hidden></div>
   </div>
 </section>
 
@@ -244,12 +266,15 @@ footer dd{margin:0;min-width:0}
 </footer>
 
 <script type="application/json" id="site-data">{"notice":"","links":{"naver":"https://fin.land.naver.com/realtors/kys50596","kakao":"https://open.kakao.com/o/sGoEftVi","blog":"https://blog.naver.com/kys5121","youtube":"https://www.youtube.com/@%EC%9D%B4%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EB%85%B9%EC%96%91%EC%97%AD","insta":"https://instagram.com/kys50596"},"listings":[]}</script>
-<script>
+<script id="app">
 (function(){
+/* 게시용 원본: 화면이 바뀌기 전에, 이 페이지가 쓴 요소만 그대로 보관 */
+var OWN='title,meta[name^="claude:"],link[rel="stylesheet"],style,header.top,#notice,section,div.hero,footer,#site-data,#app';
+var SRC=[].filter.call(document.body.children,function(n){return n.matches(OWN);}).map(function(n){return n.id==='site-data'?null:n.outerHTML;});
 var data=JSON.parse(document.getElementById('site-data').textContent);
 var LABELS={naver:'네이버 매물 보기',kakao:'카카오톡 오픈채팅',blog:'블로그',youtube:'유튜브 채널',insta:'인스타그램'};
 var TYPES=['매매','전세','월세','상가','토지','기타'];
-var MAX=12, editing=null, photo='', panel=document.getElementById('admin-panel');
+var MAX=30, editing=null, photo='', panel=document.getElementById('admin-panel');
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function safeUrl(u){return /^https?:\/\//i.test(u)?u:'';}
 function $(id){return document.getElementById(id);}
@@ -265,29 +290,116 @@ function renderLinks(){
   });
 }
 function renderNotice(){var n=$('notice');n.textContent=data.notice||'';n.hidden=!data.notice;}
+function card(it){
+  var c=el('div','lcard');
+  if(it.photo){var im=el('img');im.src=it.photo;im.alt=it.title;c.appendChild(im);}
+  var b=el('div','lb');
+  b.appendChild(el('span','badge',it.type));
+  b.appendChild(el('h3',null,it.title));
+  if(it.price)b.appendChild(el('div','pr',it.price));
+  if(it.area)b.appendChild(el('div',null,it.area));
+  if(it.desc)b.appendChild(el('p',null,it.desc));
+  c.appendChild(b);return c;
+}
 function renderListings(){
   var box=$('listings');box.textContent='';
-  data.listings.forEach(function(it){
-    var c=el('div','lcard');
-    if(it.photo){var im=el('img');im.src=it.photo;im.alt=it.title;c.appendChild(im);}
-    var b=el('div','lb');
-    b.appendChild(el('span','badge',it.type));
-    b.appendChild(el('h3',null,it.title));
-    if(it.price)b.appendChild(el('div','pr',it.price));
-    if(it.area)b.appendChild(el('div',null,it.area));
-    if(it.desc)b.appendChild(el('p',null,it.desc));
-    c.appendChild(b);box.appendChild(c);
-  });
+  data.listings.forEach(function(it){box.appendChild(card(it));});
   $('listings-sec').hidden=!data.listings.length;
+  renderCounts();
 }
 function renderAll(){renderLinks();renderNotice();renderListings();}
 
+var HEAD='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</'+'style></head><body>';
 function buildDoc(){
-  var clone=document.documentElement.cloneNode(true);
-  clone.removeAttribute('data-theme');
-  clone.querySelector('#site-data').textContent=JSON.stringify(data).replace(/</g,'\\u003c');
-  var p=clone.querySelector('#admin-panel');p.textContent='';p.hidden=true;
-  return '<!doctype html>'+clone.outerHTML;
+  var json='<script type="application/json" id="site-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</'+'script>';
+  return HEAD+'\n'+SRC.map(function(h){return h===null?json:h;}).join('\n')+'\n</body></html>';
+}
+function pubErr(e){var c=e&&e.code;
+  if(c==='conflict')return '다른 곳에서 먼저 수정되었습니다. 새로 고침된 뒤 다시 올려 주세요.';
+  if(c==='too_large')return '사진 용량이 너무 큽니다. 오래된 매물을 지우고 다시 해 주세요.';
+  if(c==='rate_limited')return '너무 자주 올렸습니다. 잠시 뒤 다시 눌러 주세요.';
+  return '게시하지 못했습니다. 관리 권한이 있는 계정인지 확인해 주세요.';}
+function readPhoto(f,done,fail){
+  var rd=new FileReader();
+  rd.onerror=fail;
+  rd.onload=function(){var im=new Image();im.onload=function(){
+    var w=Math.min(800,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');
+    c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);done(c.toDataURL('image/jpeg',0.72));};
+    im.onerror=fail;im.src=rd.result;};
+  rd.readAsDataURL(f);
+}
+
+/* ---------- 중개 분야: 누르면 매물 목록, 관리자에게는 올리기 양식 ---------- */
+var CATS={apt:{t:'아파트 매매',types:['매매']},lease:{t:'전세 · 월세',types:['전세','월세']},shop:{t:'상가 · 사무실',types:['상가']},land:{t:'토지 · 기타',types:['토지','기타']}};
+var owner=null, cat='', cbox=document.getElementById('cat-panel');
+function inCat(k){return data.listings.filter(function(x){return CATS[k].types.indexOf(x.type)>=0;});}
+function renderCounts(){Object.keys(CATS).forEach(function(k){var n=inCat(k).length;
+  $('cat-'+k).querySelector('.cm').textContent=(owner?'매물 보기 · 올리기':'매물 보기')+(n?' ('+n+')':'');});}
+function openCat(k,note){
+  cat=k;
+  document.querySelectorAll('[data-cat]').forEach(function(b){b.setAttribute('aria-expanded',String(b.dataset.cat===k));});
+  cbox.textContent='';cbox.hidden=!k;if(!k)return;
+  cbox.className='catp fm';
+  var hd=el('div','hd');hd.appendChild(el('h3',null,CATS[k].t+' 매물'));
+  var x=el('button',null,'닫기');x.type='button';x.onclick=function(){openCat('');$('cat-'+k).focus();};
+  hd.appendChild(x);cbox.appendChild(hd);
+  if(note){var nt=el('p','cmsg',note);nt.style.margin='0 0 14px';nt.setAttribute('role','status');cbox.appendChild(nt);}
+  if(owner)cbox.appendChild(catForm(k,null));
+  var list=inCat(k);
+  if(!list.length){var no=el('p','none','지금 등록된 매물이 없습니다. 전화 주시면 조건에 맞는 매물을 찾아 드립니다. '),tel=el('a',null,'031-873-5454');tel.href='tel:0318735454';tel.style.cssText='white-space:nowrap;font-weight:700';no.appendChild(tel);cbox.appendChild(no);return;}
+  var g=el('div','lst');list.forEach(function(it){var c=card(it);if(owner)c.querySelector('.lb').appendChild(ownBtns(it));g.appendChild(c);});
+  cbox.appendChild(g);
+}
+function ownBtns(it){
+  var o=el('div','own'),e=el('button',null,'수정'),d=el('button',null,'삭제');e.type=d.type='button';
+  e.onclick=function(){var f=cbox.querySelector('form'),n=catForm(cat,it);f.replaceWith(n);n.scrollIntoView({block:'center'});};
+  d.onclick=function(){
+    if(!d.dataset.sure){d.dataset.sure='1';d.textContent='정말 삭제?';return;}
+    d.disabled=true;commit(data.listings.filter(function(x){return x.id!==it.id;}),'매물을 삭제했습니다.',function(t){d.disabled=false;cbox.querySelector('form .cmsg').textContent=t;});};
+  o.appendChild(e);o.appendChild(d);return o;
+}
+/* 저장과 동시에 게시. 실패하면 원래 목록으로 되돌리고 입력은 그대로 둔다 */
+function commit(next,okText,fail){
+  var before=data.listings;data.listings=next;
+  try{sessionStorage.setItem('catNote',JSON.stringify([cat,okText]));}catch(e){}
+  function undo(e){data.listings=before;try{sessionStorage.removeItem('catNote');}catch(x){}fail(pubErr(e));}
+  try{Promise.resolve(owner.publish(buildDoc())).then(function(){renderListings();openCat(cat,okText);},undo);}catch(e){undo(e);}
+}
+function catForm(k,it){
+  var f=el('form'),pic=it&&it.photo||'';
+  f.innerHTML='<h3></h3><div class="row"><div><label for="c-type">거래 유형</label><select id="c-type"></select></div><div><label for="c-price">가격</label><input id="c-price" placeholder="예) 3억 2,000만 원"></div><div><label for="c-area">면적·위치</label><input id="c-area" placeholder="예) 84㎡ · 가능동"></div></div>'
+   +'<label for="c-title">제목 (필수)</label><input id="c-title"><label for="c-desc">설명</label><textarea id="c-desc" rows="4" placeholder="층, 방향, 방·욕실 수, 입주 가능일, 관리비, 주차 등"></textarea>'
+   +'<label for="c-photo">사진 1장 (크기는 자동으로 줄어듭니다)</label><input type="file" id="c-photo" accept="image/*"><img class="prev" alt="올릴 사진 미리보기" hidden>'
+   +'<div class="act"><button type="submit" class="pri"></button></div><p class="cmsg" role="status"></p>';
+  function q(x){return f.querySelector(x);}
+  q('h3').textContent=it?'매물 수정':'매물 올리기';
+  var go=q('.pri');go.textContent=it?'수정해서 게시':'올려서 게시';
+  CATS[k].types.forEach(function(t){var o=el('option',null,t);o.value=t;q('#c-type').appendChild(o);});
+  if(it){q('#c-type').value=it.type;q('#c-title').value=it.title;q('#c-price').value=it.price||'';q('#c-area').value=it.area||'';q('#c-desc').value=it.desc||'';
+    var cc=el('button',null,'수정 취소');cc.type='button';cc.onclick=function(){openCat(k);};q('.act').appendChild(cc);}
+  function show(){var p=q('.prev');p.hidden=!pic;if(pic)p.src=pic;}show();
+  q('#c-photo').onchange=function(){var fl=this.files&&this.files[0];if(!fl)return;go.disabled=true;
+    readPhoto(fl,function(u){pic=u;go.disabled=false;show();},function(){go.disabled=false;q('.cmsg').textContent='사진을 열 수 없습니다. 다른 사진을 골라 주세요.';});};
+  f.onsubmit=function(ev){
+    ev.preventDefault();
+    var t=q('#c-title').value.trim();
+    if(!t){q('.cmsg').textContent='제목을 입력해 주세요.';q('#c-title').focus();return;}
+    if(!it&&data.listings.length>=MAX){q('.cmsg').textContent='매물은 최대 '+MAX+'개까지입니다. 오래된 매물을 지워 주세요.';return;}
+    var n={id:it?it.id:Date.now().toString(36),type:q('#c-type').value,title:t,price:q('#c-price').value.trim(),area:q('#c-area').value.trim(),desc:q('#c-desc').value.trim(),photo:pic};
+    go.disabled=true;q('.cmsg').textContent='게시하는 중입니다...';
+    commit(it?data.listings.map(function(x){return x.id===n.id?n:x;}):[n].concat(data.listings),it?'매물을 수정했습니다.':'매물을 올렸습니다.',function(m){go.disabled=false;q('.cmsg').textContent=m;});
+  };
+  return f;
+}
+document.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){
+  if(cat===b.dataset.cat){openCat('');return;}
+  openCat(b.dataset.cat);cbox.scrollIntoView({block:'start'});};});
+async function initOwner(){
+  try{if(window.claude){var a=await claude.use('artifact'),u=await claude.use('user');if(a&&u&&await u.canEdit())owner=a;}}catch(e){}
+  if(!owner)return;
+  renderCounts();
+  var n=null;try{n=JSON.parse(sessionStorage.getItem('catNote'));sessionStorage.removeItem('catNote');}catch(e){}
+  if(n&&CATS[n[0]]){openCat(n[0],n[1]);cbox.scrollIntoView({block:'start'});}else if(cat)openCat(cat);
 }
 
 function renderAdminList(){
@@ -312,7 +424,7 @@ function buildAdmin(art){
   panel.innerHTML='<div class="wrap"><h2>관리자 페이지</h2><p class="lead">내용을 고친 뒤 맨 아래 [게시하기]를 눌러야 방문자 화면에 반영됩니다.</p>'
   +'<div class="card"><h3>상단 공지 문구</h3><label for="a-notice">첫 화면 위에 띄울 안내 (비우면 숨김)</label><textarea id="a-notice" rows="2"></textarea></div>'
   +'<div class="card"><h3>채널 주소</h3><div id="a-links"></div></div>'
-  +'<div class="card"><h3 id="a-form-title">매물 등록</h3><div class="row"><div><label for="a-type">유형</label><select id="a-type"></select></div><div><label for="a-price">가격</label><input type="text" id="a-price" placeholder="예) 매매 3억 2,000"></div><div><label for="a-area">면적·위치</label><input type="text" id="a-area" placeholder="예) 84㎡ · 녹양동"></div></div>'
+  +'<div class="card"><h3 id="a-form-title">매물 등록</h3><div class="row"><div><label for="a-type">유형</label><select id="a-type"></select></div><div><label for="a-price">가격</label><input type="text" id="a-price" placeholder="예) 매매 3억 2,000"></div><div><label for="a-area">면적·위치</label><input type="text" id="a-area" placeholder="예) 84㎡ · 가능동"></div></div>'
   +'<label for="a-title">제목</label><input type="text" id="a-title"><label for="a-desc">설명</label><textarea id="a-desc" rows="3"></textarea><label for="a-photo">사진 (자동으로 크기가 줄어듭니다)</label><input type="file" id="a-photo" accept="image/*"><img class="prev" id="a-prev" alt="미리보기" hidden>'
   +'<p><button type="button" class="pri" id="a-save">매물 추가·저장</button> <button type="button" id="a-cancel">입력 취소</button></p></div>'
   +'<div class="card"><h3>등록된 매물</h3><div id="a-list"></div></div>'
@@ -329,13 +441,7 @@ function buildAdmin(art){
   });
   $('a-photo').onchange=function(){
     var f=this.files&&this.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){var im=new Image();im.onload=function(){
-      var w=Math.min(640,im.width),h=Math.round(im.height*w/im.width);
-      var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-      photo=c.toDataURL('image/jpeg',0.72);showPrev();};
-      im.onerror=function(){msg('사진을 열 수 없습니다. 다른 사진을 고르세요.');};im.src=r.result;};
-    r.readAsDataURL(f);
+    readPhoto(f,function(u){photo=u;showPrev();},function(){msg('사진을 열 수 없습니다. 다른 사진을 고르세요.');});
   };
   $('a-save').onclick=function(){
     var title=$('a-title').value.trim();
@@ -350,7 +456,7 @@ function buildAdmin(art){
   $('a-close').onclick=function(){location.hash='';};
   $('a-pub').onclick=function(){
     var b=this;b.disabled=true;msg('게시하는 중입니다...');
-    Promise.resolve(art.publish(buildDoc())).then(function(){msg('게시했습니다.');},function(e){b.disabled=false;msg((e&&e.code==='conflict')?'다른 쪽에서 먼저 수정되었습니다. 페이지가 새로 고침됩니다.':'게시하지 못했습니다. 관리 권한이 있는 계정인지 확인해 주세요.');});
+    Promise.resolve(art.publish(buildDoc())).then(function(){msg('게시했습니다.');},function(e){b.disabled=false;msg(pubErr(e));});
   };
   renderAdminList();
   initInbox();
@@ -401,18 +507,10 @@ async function route(){
   buildAdmin(art);panel.scrollIntoView();
 }
 renderAll();
+initOwner();
 addEventListener('hashchange',route);
 route();
 })();
-document.querySelectorAll('.copy').forEach(function(b){
-  b.addEventListener('click',function(){
-    var el=document.getElementById(b.dataset.copy);
-    var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)};
-    try{navigator.clipboard.writeText(el.textContent).then(done,function(){
-      var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);});}
-    catch(e){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
-  });
-});
 </script>
 </body>
 </html>
