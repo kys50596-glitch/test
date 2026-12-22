@@ -21,7 +21,7 @@ import shutil; shutil.copy('office.jpg', out / 'office.jpg')
 print('docs/index.html 생성 완료')
 
 # /admin 주소: 관리자 화면이 있는 미리보기 페이지로 이동(관리 권한이 있는 로그인 계정만 열림)
-ADMIN_URL = 'https://claude.ai/artifact/UftvmsuheLYPmhB2TecqBp#admin'
+ADMIN_URL = 'https://test-production-2f281b82.up.railway.app/admin'
 admin = out / 'admin'; admin.mkdir(exist_ok=True)
 (admin / 'index.html').write_text(f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -45,7 +45,5 @@ with zipfile.ZipFile('hosting-upload.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(out / 'office.jpg', 'office.jpg')
 print('hosting-upload.zip 생성 완료')
 
-# 저장소 맨 위 폴더에도 손님용 페이지를 둠 (저장소를 그대로 보여주는 호스팅용)
+# 저장소 맨 위 폴더에도 손님용 페이지를 둠 (server.js가 이 파일에 저장된 매물을 넣어 보여줌)
 shutil.copy(out / 'index.html', 'index.html')
-pathlib.Path('admin').mkdir(exist_ok=True)
-shutil.copy(admin / 'index.html', 'admin/index.html')
