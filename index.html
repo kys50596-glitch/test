@@ -16,6 +16,7 @@
   --bg:#121816; --surface:#1a2320; --fg:#eef2f0; --muted:#a3b0aa; --line:#2c3a35;
   --brand:#5fb598; --brand-fg:#0c1512; --accent:#ee8a55; --accent-fg:#1a0e06; --band:#17211d; color-scheme:dark;}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.7;margin:0;word-break:keep-all}
 h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:balance;margin:0}
 a{color:inherit}
@@ -108,14 +109,44 @@ footer dd{margin:0;min-width:0}
 .svc .c3{background:#f9ebd7;color:#1f2a24;box-shadow:inset 0 0 0 2px #046a38}
 .svc .c4{background:#0b3d26;color:#f9ebd7}
 .notice{background:var(--accent);color:var(--accent-fg);text-align:center;padding:10px max(16px,env(safe-area-inset-left,0px));font-weight:700;white-space:pre-line}
-.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.lcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.lcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
 .lcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--band)}
 .lcard .lb{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .lcard .badge{align-self:flex-start;background:var(--brand);color:var(--brand-fg);font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:99px}
 .lcard h3{font-size:1.05rem}
 .lcard .pr{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.lcard p{margin:0;color:var(--muted);font-size:.92rem;white-space:pre-line}
+.lcard .ar{color:var(--muted);font-size:.92rem}
+.lcard .nopic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--band);color:var(--muted);font-size:.85rem}
+.lcard h3 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.lcard h3 button::after{content:"";position:absolute;inset:0}
+.lcard:hover{border-color:var(--brand)}
+.lcard .own{position:relative;z-index:1}
+.more{display:block;margin:20px auto 0;font:inherit;font-weight:700;padding:12px 28px;border-radius:6px;border:2px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+@media (max-width:600px){
+  .lst{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lcard{flex-direction:row;align-items:stretch}
+  .lcard>img,.lcard .nopic{width:116px;flex:none;aspect-ratio:auto;min-height:104px}
+  .lcard>img{height:auto;object-fit:cover}
+  .lcard .lb{padding:10px 12px;gap:2px;flex:1;min-width:0}
+  .lcard h3{font-size:1rem}
+  .catp .own button{padding:6px 14px}
+}
+.dt{width:min(640px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:0;border:0;border-radius:10px;background:var(--surface);color:var(--fg);overflow:auto;overscroll-behavior:contain}
+.dt::backdrop{background:rgba(0,0,0,.6)}
+.dt .ph{width:100%;max-height:60dvh;object-fit:contain;display:block;background:var(--band)}
+.dt .in{padding:18px 20px 8px;display:flex;flex-direction:column;gap:6px}
+.dt .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dt .badge{background:var(--brand);color:var(--brand-fg);font-size:.85rem;font-weight:700;padding:2px 12px;border-radius:99px}
+.dt .x{font:inherit;font-weight:700;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.dt h3{font-size:1.35rem;overflow-wrap:anywhere}
+.dt .pr{font-size:1.35rem;font-weight:700;color:var(--accent)}
+.dt p{margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}
+.dt .tip{color:var(--muted);font-size:.92rem}
+.dt .ask{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px 16px;background:var(--surface);border-top:1px solid var(--line)}
+.dt .ask a{flex:1;text-align:center;padding:14px 8px;border-radius:6px;font-weight:700;text-decoration:none}
+.dt .tel{background:var(--accent);color:var(--accent-fg)}
+.dt .kko{background:#fee500;color:#3a1d1d}
 .adm{background:var(--band);border-bottom:3px solid var(--brand);padding-block:32px}
 .adm .card{margin-bottom:16px}
 .adm label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
@@ -177,8 +208,9 @@ footer dd{margin:0;min-width:0}
 <section id="listings-sec" hidden>
   <div class="wrap">
     <h2>추천 매물</h2>
-    <p class="lead">문의하시면 위치와 조건을 자세히 안내해 드립니다.</p>
+    <p class="lead">매물을 누르시면 큰 사진과 자세한 설명을 보실 수 있습니다.</p>
     <div class="lst" id="listings"></div>
+    <button type="button" class="more" id="more" hidden></button>
   </div>
 </section>
 
@@ -287,19 +319,44 @@ function renderLinks(){
 function renderNotice(){var n=$('notice');n.textContent=data.notice||'';n.hidden=!data.notice;}
 function card(it){
   var c=el('div','lcard');
-  if(it.photo){var im=el('img');im.src=it.photo;im.alt=it.title;c.appendChild(im);}
-  var b=el('div','lb');
+  if(it.photo){var im=el('img');im.src=it.photo;im.alt='';c.appendChild(im);}else c.appendChild(el('div','nopic','사진 준비 중'));
+  var b=el('div','lb'),h=el('h3'),t=el('button',null,it.title);
   b.appendChild(el('span','badge',it.type));
-  b.appendChild(el('h3',null,it.title));
+  t.type='button';t.setAttribute('aria-haspopup','dialog');t.onclick=function(){openDetail(it);};
+  h.appendChild(t);b.appendChild(h);
   if(it.price)b.appendChild(el('div','pr',it.price));
-  if(it.area)b.appendChild(el('div',null,it.area));
-  if(it.desc)b.appendChild(el('p',null,it.desc));
+  if(it.area)b.appendChild(el('div','ar',it.area));
   c.appendChild(b);return c;
 }
+/* 매물 상세 창: 큰 사진, 설명, 바로 문의 */
+function openDetail(it){
+  var d=el('dialog','dt'),n=el('div','in'),hd=el('div','hd'),x=el('button','x','닫기'),h=el('h3',null,it.title),ask=el('div','ask');
+  h.id='dt-title';d.setAttribute('aria-labelledby','dt-title');
+  x.type='button';x.onclick=function(){d.close();};
+  hd.appendChild(el('span','badge',it.type));hd.appendChild(x);n.appendChild(hd);
+  n.appendChild(h);
+  if(it.price)n.appendChild(el('div','pr',it.price));
+  if(it.area)n.appendChild(el('div',null,it.area));
+  if(it.photo){var im=el('img','ph');im.src=it.photo;im.alt=it.title+' 사진';d.appendChild(n);d.appendChild(im);n=el('div','in');}
+  if(it.desc)n.appendChild(el('p',null,it.desc));
+  n.appendChild(el('p','tip','문의하실 때 매물 제목을 말씀해 주시면 빠르게 안내해 드립니다.'));
+  d.appendChild(n);
+  var tel=el('a','tel','전화 문의');tel.href='tel:01033645121';ask.appendChild(tel);
+  var k=safeUrl(data.links.kakao||'');
+  if(k){var kk=el('a','kko','카톡 문의');kk.href=k;kk.target='_blank';kk.rel='noopener';ask.appendChild(kk);}
+  d.appendChild(ask);
+  d.onclick=function(e){if(e.target===d)d.close();};
+  d.onclose=function(){document.documentElement.style.overflow='';d.remove();};
+  document.body.appendChild(d);document.documentElement.style.overflow='hidden';d.showModal();d.scrollTop=0;
+}
+var SHOW=6, all=false;
 function renderListings(){
-  var box=$('listings');box.textContent='';
-  data.listings.forEach(function(it){box.appendChild(card(it));});
-  $('listings-sec').hidden=!data.listings.length;
+  var box=$('listings'),m=$('more'),n=data.listings.length;box.textContent='';
+  (all?data.listings:data.listings.slice(0,SHOW)).forEach(function(it){box.appendChild(card(it));});
+  $('listings-sec').hidden=!n;
+  m.hidden=n<=SHOW;m.textContent=all?'접기':'전체 보기 ('+n+'개)';m.setAttribute('aria-expanded',String(all));
+  m.onclick=function(){all=!all;renderListings();
+    if(all)box.children[SHOW].querySelector('button').focus();else $('listings-sec').scrollIntoView({block:'start'});};
   renderCounts();
 }
 function renderAll(){renderLinks();renderNotice();renderListings();}
